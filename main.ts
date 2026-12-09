@@ -1,9 +1,14 @@
-// Ignition sniper for the pump.fun 6H paper sprint (agent-fun/replay/v2).
-// Strategy in strategy.ts; the SDK shim is the kit's sdk/ts/makefun-bot.ts,
-// vendored byte for byte. Entry point: wires the default tuned params
-// into the replay runner and hands it the strategy callback.
+// Entry point for the pump.fun 6H paper sprint.
+//
+// The harness speaks agent-fun/replay/v2 over stdin/stdout; this file only
+// wires the ignition-sniper strategy from strategy.ts into the vendored
+// SDK shim's run loop. The shim itself is vendored from the kit in
+// ./vendor/makefun-bot.ts, and the bot trades paper money only — no real
+// funds ever move. Run it with `node main.ts`.
 
-import { runBot } from './vendor/makefun-bot.ts';
-import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
+import { runBot } from "./vendor/makefun-bot.ts";
+import { createStrategy, DEFAULT_PARAMS } from "./strategy.ts";
 
-await runBot({ onBatch: createStrategy(DEFAULT_PARAMS) });
+await runBot({
+  onBatch: createStrategy(DEFAULT_PARAMS),
+});
